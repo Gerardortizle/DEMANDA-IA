@@ -18,8 +18,10 @@ Proyecto de la materia *Gestión de proyectos de inteligencia artificial*, Maste
 | Documento explicativo del pipeline | [`docs/Fase III. Pipeline automatizado DEMANDA-IA JGOL.pdf`](docs/Fase%20III.%20Pipeline%20automatizado%20DEMANDA-IA%20JGOL.pdf) |
 | Documento técnico de operación | [`docs/Fase III. Documento tecnico de operacion DEMANDA-IA JGOL.pdf`](docs/Fase%20III.%20Documento%20tecnico%20de%20operacion%20DEMANDA-IA%20JGOL.pdf) |
 | Portfolio técnico-estratégico | [`docs/Fase III. Portfolio tecnico-estrategico DEMANDA-IA JGOL.pdf`](docs/Fase%20III.%20Portfolio%20tecnico-estrategico%20DEMANDA-IA%20JGOL.pdf) |
-| Video de presentación y simulación de entrevista | Adjunto en el [release v1.1.0](https://github.com/Gerardortizle/DEMANDA-IA/releases/tag/v1.1.0) |
+| Video de presentación y simulación de entrevista | [`docs/Fase III. Proyecto de video Simulación entrevista DEMANDA-IA JGOL.mp4`](docs/Fase%20III.%20Proyecto%20de%20video%20Simulaci%C3%B3n%20entrevista%20DEMANDA-IA%20JGOL.mp4) (también adjunto en el [release v1.1.0](https://github.com/Gerardortizle/DEMANDA-IA/releases/tag/v1.1.0)) |
 | Evidencias de ejecución (CI, entrenamiento, monitoreo, MLflow) | [`reports/evidencias/`](reports/evidencias/) |
+| Modelo financiero de la Fase I: supuestos, costos, beneficios, ROI, payback y matriz de riesgos R01-R14 | [`docs/Act 3. ROI_DEMANDA-IA FOS JGOL.xlsx`](docs/Act%203.%20ROI_DEMANDA-IA%20FOS%20JGOL.xlsx) |
+| Anexo técnico de la Fase II: costos de nube (FinOps), desempeño, fairness, registro de sesgos y conciliación con el ROI | [`docs/Act. 9. Anexo técnico DEMANDA-IA JGOL.xlsx`](docs/Act.%209.%20Anexo%20t%C3%A9cnico%20DEMANDA-IA%20JGOL.xlsx) |
 | Decisiones de arquitectura | [`docs/adr/`](docs/adr/) · [`MODEL_CARD.md`](MODEL_CARD.md) · [`CHANGELOG.md`](CHANGELOG.md) |
 
 ## Fase III en una tabla
