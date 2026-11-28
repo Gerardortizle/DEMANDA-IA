@@ -4,10 +4,23 @@ Pronóstico de demanda diaria por SKU y sucursal para **Farmacias Occidente Salu
 
 Proyecto de la materia *Gestión de proyectos de inteligencia artificial*, Master Inteligencia Artificial, Universidad Tecmilenio. Fase I: caso de negocio. Fase II: API, contenedor y despliegue. **Fase III (v1.1.0): pipeline MLOps/GitOps con entrenamiento continuo, versionado de modelos, monitoreo y auditoría.**
 
-[![ci](https://github.com/gerardortizle/demanda-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardortizle/demanda-ia/actions/workflows/ci.yml)
-[![monitoreo](https://github.com/gerardortizle/demanda-ia/actions/workflows/monitoreo.yml/badge.svg)](https://github.com/gerardortizle/demanda-ia/actions/workflows/monitoreo.yml)
+[![ci](https://github.com/Gerardortizle/DEMANDA-IA/actions/workflows/ci.yml/badge.svg)](https://github.com/Gerardortizle/DEMANDA-IA/actions/workflows/ci.yml)
+[![cd](https://github.com/Gerardortizle/DEMANDA-IA/actions/workflows/cd.yml/badge.svg)](https://github.com/Gerardortizle/DEMANDA-IA/actions/workflows/cd.yml)
+[![monitoreo](https://github.com/Gerardortizle/DEMANDA-IA/actions/workflows/monitoreo.yml/badge.svg)](https://github.com/Gerardortizle/DEMANDA-IA/actions/workflows/monitoreo.yml)
+[![release](https://img.shields.io/github/v/release/Gerardortizle/DEMANDA-IA)](https://github.com/Gerardortizle/DEMANDA-IA/releases)
 
 ![Pipeline MLOps/GitOps](reports/figuras/fase3/pipeline_mlops.png)
+
+## Entregables de la Fase III
+
+| Entregable | Archivo |
+|---|---|
+| Documento explicativo del pipeline | [`docs/Fase III. Pipeline automatizado DEMANDA-IA JGOL.docx`](docs/Fase%20III.%20Pipeline%20automatizado%20DEMANDA-IA%20JGOL.docx) |
+| Documento técnico de operación | [`docs/Fase III. Documento tecnico de operacion DEMANDA-IA JGOL.pdf`](docs/Fase%20III.%20Documento%20tecnico%20de%20operacion%20DEMANDA-IA%20JGOL.pdf) |
+| Portfolio técnico-estratégico | [`docs/Fase III. Portfolio tecnico-estrategico DEMANDA-IA JGOL.pptx`](docs/Fase%20III.%20Portfolio%20tecnico-estrategico%20DEMANDA-IA%20JGOL.pptx) |
+| Video de presentación y simulación de entrevista | Adjunto en el [release v1.1.0](https://github.com/Gerardortizle/DEMANDA-IA/releases/tag/v1.1.0) |
+| Evidencias de ejecución (CI, entrenamiento, monitoreo, MLflow) | [`reports/evidencias/`](reports/evidencias/) |
+| Decisiones de arquitectura | [`docs/adr/`](docs/adr/) · [`MODEL_CARD.md`](MODEL_CARD.md) · [`CHANGELOG.md`](CHANGELOG.md) |
 
 ## Fase III en una tabla
 
@@ -27,19 +40,19 @@ Proyecto de la materia *Gestión de proyectos de inteligencia artificial*, Maste
 
 | Componente | Tecnología | Detalle |
 |---|---|---|
-| Modelo | scikit-learn `HistGradientBoostingRegressor` | Dos modelos de cuantiles: P50 (venta esperada) y P90 (escenario alto para stock de seguridad) |
+| Modelo | scikit-learn `HistGradientBoostingRegressor` | Cuantiles P50 (venta esperada) y P90 (escenario alto para stock de seguridad) y, desde v1.1, media con pérdida Poisson para planear compras |
 | Backend | FastAPI + Uvicorn | Validación con Pydantic, CORS configurable, log de latencia por petición |
 | Frontend | HTML, CSS y JavaScript sin dependencias externas | Formulario de pedido, gráfica de historial y pronóstico, tabla diaria |
 | Contenedor | Docker multi-etapa sobre `python:3.12-slim` | Usuario sin privilegios, `HEALTHCHECK`, puerto configurable con `$PORT` |
-| CI/CD | GitHub Actions | pytest, build de imagen, healthcheck, prueba de humo y publicación en GHCR |
+| CI/CD | GitHub Actions | 4 workflows: CI (lint, 69 pruebas, compuerta del modelo, contenedor, Trivy, GHCR), entrenamiento continuo, despliegue GitOps a Cloud Run y monitoreo semanal |
 
 Los datos son sintéticos. El simulador (`src/demanda_ia/data.py`) reproduce estacionalidad por categoría, quincenas, festivos de la LFT más 24 y 31 de diciembre, promociones, elasticidad al precio y quiebres de stock.
 
 ## Inicio rápido con Docker
 
 ```bash
-git clone https://github.com/gerardortizle/demanda-ia.git
-cd demanda-ia
+git clone https://github.com/Gerardortizle/DEMANDA-IA.git
+cd DEMANDA-IA
 docker build -t demanda-ia:1.1.0 .
 docker run -d --name demanda -p 8000:8000 demanda-ia:1.1.0
 docker ps                      # STATUS debe decir (healthy) después de ~30 a 60 s
@@ -92,7 +105,7 @@ curl.exe -X POST "http://localhost:8000/api/v1/pronostico" -H "Content-Type: app
 
 ```json
 {"sucursal_id":"SUC-001","sku":"SKU-0005","fecha":"2026-12-15","pronostico_p50":12.51,
- "pronostico_p90":23.51,"unidades_sugeridas":24,"advertencias":[],"modelo_version":"1.0.0"}
+ "pronostico_p90":23.51,"pronostico_media":15.03,"unidades_sugeridas":24,"advertencias":[],"modelo_version":"1.1.0"}
 ```
 
 ## Desarrollo sin Docker
@@ -101,7 +114,7 @@ curl.exe -X POST "http://localhost:8000/api/v1/pronostico" -H "Content-Type: app
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 PYTHONPATH=src python -m demanda_ia.train               # reentrena (~75 s) y regenera models/ y reports/
-PYTHONPATH=src python -m pytest -v                       # 45 pruebas
+PYTHONPATH=src python -m pytest -v                       # 69 pruebas
 PYTHONPATH=src uvicorn demanda_ia.api:app --reload       # servidor local
 PYTHONPATH=src python scripts/generar_reportes.py        # figuras del documento de validación
 ```
@@ -139,25 +152,25 @@ Resultados de la Fase II (incluían semanas parciales, por eso el WAPE semanal e
 | Prueba temporal (oct-dic 2025) | 46.2 % | 66.9 % | 49.0 % | 20.1 % | 88.8 % |
 | 10 sucursales no vistas | 45.8 % | 65.7 % | 48.1 % | 21.5 % | 88.4 % |
 
-El WAPE diario parece alto, pero coincide con el de un "oráculo" que conoce la media real del simulador (46.3 %). Ese error viene del ruido propio de vender pocas piezas por día. A nivel semanal, que es el horizonte que importa para el pedido, el error baja a 20 %. Detalle completo en `docs/Fase II. Documento de validación de pruebas DEMANDA-IA JGOL.docx`.
+El WAPE diario parece alto, pero coincide con el de un "oráculo" que conoce la media real del simulador (46.3 %). Ese error viene del ruido propio de vender pocas piezas por día. A nivel semanal, que es el horizonte que importa para el pedido, el error baja a 20 %. Detalle completo en [`docs/Fase II. Documento de validacion de pruebas DEMANDA-IA JGOL.pdf`](docs/Fase%20II.%20Documento%20de%20validacion%20de%20pruebas%20DEMANDA-IA%20JGOL.pdf).
 
 ## Estructura
 
 ```
-demanda-ia/
+DEMANDA-IA/
 ├── src/demanda_ia/        config, data (simulador), features, train, model, schemas, api,
 │                          evaluacion, validacion_datos, pipeline, registro, monitoreo, auditoria
 ├── config/                umbrales.toml (compuertas y alertas)
 ├── deploy/                cloudrun/ (staging, produccion), k8s/ (Kustomize), argocd/
 ├── frontend/              index.html, styles.css, app.js
 ├── models/                registro.json, demanda_ia_v1.joblib (1.0.0), demanda_ia_1.1.0.joblib + metadatos
-├── tests/                 pruebas funcionales, casos extremos y del modelo
+├── tests/                 69 pruebas: API, casos extremos, modelo, contrato de datos, registro y monitoreo
 ├── scripts/               smoke_test.sh/.ps1, benchmark.py, generar_reportes.py, diagrama_arquitectura.py
-├── reports/               métricas, sensibilidad, resultados de pruebas, figuras
-├── docs/                  manual de despliegue y documento de validación
+├── reports/               métricas, corridas del pipeline, monitoreo, evidencias y figuras
+├── docs/                  documentos de las fases II y III, adr/ (decisiones de arquitectura)
 ├── .github/workflows/     ci.yml, entrenamiento.yml, monitoreo.yml, cd.yml
 ├── Dockerfile, docker-compose.yml, .dockerignore, .env.example
-└── requirements.txt, requirements-dev.txt
+└── requirements.txt, requirements-dev.txt, requirements-mlops.txt
 ```
 ### Modelo entrenado
 
@@ -177,9 +190,11 @@ scikit-learn: almacena de forma más eficiente los arreglos de NumPy que forman 
 
 ## Despliegue en la nube
 
-La estrategia elegida es contenedor sobre PaaS (Google Cloud Run), con la imagen publicada por el CI en GitHub Container Registry. El paso a paso, los requerimientos y las alternativas (Render, Azure Container Apps) están en `docs/Fase II. Manual de despliegue DEMANDA-IA JGOL.docx`.
+La estrategia elegida es contenedor sobre PaaS (Google Cloud Run), con la imagen publicada por el CI en GitHub Container Registry. El paso a paso, los requerimientos y las alternativas (Render, Azure Container Apps) están en [`docs/Fase II. Manual de despliegue DEMANDA-IA JGOL.pdf`](docs/Fase%20II.%20Manual%20de%20despliegue%20DEMANDA-IA%20JGOL.pdf).
 
-Demo en línea: https://demanda-ia-874563229975.us-central1.run.app (documentación de la API en https://demanda-ia-874563229975.us-central1.run.app/docs).
+Desde la Fase III el despliegue es GitOps: `deploy/cloudrun/staging.yaml` y `deploy/cloudrun/produccion.yaml` declaran la imagen que debe correr, y `cd.yml` los aplica al fusionar un cambio en `main` (staging automático; producción con aprobación del environment `produccion`). Para habilitarlo se configuran el secret `GCP_CREDENTIALS` y la variable `GCP_PROJECT_ID` (detalle en el documento del pipeline, tabla 9).
+
+Demo en línea: https://demanda-ia-874563229975.us-central1.run.app · documentación de la API: https://demanda-ia-874563229975.us-central1.run.app/docs · estado y versión del modelo: https://demanda-ia-874563229975.us-central1.run.app/api/v1/salud
 
 ## Limitaciones conocidas
 
