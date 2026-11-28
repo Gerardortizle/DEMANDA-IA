@@ -15,9 +15,9 @@ Proyecto de la materia *Gestión de proyectos de inteligencia artificial*, Maste
 
 | Entregable | Archivo |
 |---|---|
-| Documento explicativo del pipeline | [`docs/Fase III. Pipeline automatizado DEMANDA-IA JGOL.docx`](docs/Fase%20III.%20Pipeline%20automatizado%20DEMANDA-IA%20JGOL.docx) |
+| Documento explicativo del pipeline | [`docs/Fase III. Pipeline automatizado DEMANDA-IA JGOL.pdf`](docs/Fase%20III.%20Pipeline%20automatizado%20DEMANDA-IA%20JGOL.pdf) |
 | Documento técnico de operación | [`docs/Fase III. Documento tecnico de operacion DEMANDA-IA JGOL.pdf`](docs/Fase%20III.%20Documento%20tecnico%20de%20operacion%20DEMANDA-IA%20JGOL.pdf) |
-| Portfolio técnico-estratégico | [`docs/Fase III. Portfolio tecnico-estrategico DEMANDA-IA JGOL.pptx`](docs/Fase%20III.%20Portfolio%20tecnico-estrategico%20DEMANDA-IA%20JGOL.pptx) |
+| Portfolio técnico-estratégico | [`docs/Fase III. Portfolio tecnico-estrategico DEMANDA-IA JGOL.pdf`](docs/Fase%20III.%20Portfolio%20tecnico-estrategico%20DEMANDA-IA%20JGOL.pdf) |
 | Video de presentación y simulación de entrevista | Adjunto en el [release v1.1.0](https://github.com/Gerardortizle/DEMANDA-IA/releases/tag/v1.1.0) |
 | Evidencias de ejecución (CI, entrenamiento, monitoreo, MLflow) | [`reports/evidencias/`](reports/evidencias/) |
 | Decisiones de arquitectura | [`docs/adr/`](docs/adr/) · [`MODEL_CARD.md`](MODEL_CARD.md) · [`CHANGELOG.md`](CHANGELOG.md) |
