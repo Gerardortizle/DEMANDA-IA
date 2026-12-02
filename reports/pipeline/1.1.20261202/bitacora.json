@@ -1,0 +1,46 @@
+{
+  "version": "1.1.20261202",
+  "commit": "e7d0260",
+  "etapas": [
+    {
+      "etapa": "validacion_datos",
+      "segundos": 5.6,
+      "aprobado": true,
+      "filas_entrenamiento": 733200,
+      "huella": "8e5e72b7995f362c"
+    },
+    {
+      "etapa": "entrenamiento",
+      "segundos": 60.5,
+      "modelos": [
+        "p50",
+        "p90",
+        "media"
+      ]
+    },
+    {
+      "etapa": "evaluacion",
+      "segundos": 62.9,
+      "prueba_temporal": 17.79,
+      "sucursales_no_vistas": 19.3
+    },
+    {
+      "etapa": "compuertas",
+      "segundos": 62.9,
+      "aprobado": true,
+      "fallidas": []
+    },
+    {
+      "etapa": "comparacion",
+      "segundos": 65.4,
+      "campeon": "1.1.0"
+    },
+    {
+      "etapa": "registro",
+      "segundos": 68.4,
+      "etapa_modelo": "promovido a campeon"
+    }
+  ],
+  "aprobado": true,
+  "registro": "models/registro.json"
+}
